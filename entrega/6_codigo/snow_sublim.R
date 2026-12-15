@@ -1,4 +1,4 @@
-# Snow and ice routines of v13 with sublimation (R translation of snow_sublim.cpp); results are identical (verificar_calibracion_v13b.R).
+# Snow and ice routines of v13 with sublimation (R translation of snow_sublim.cpp)
 #   snow_soil_s: p = sfcf, tr, tt, fm, alpha[, subl]
 #   snow_ice_s : p = sfcf, tr, tt, fm, fi, alpha[, subl]
 # Sublimation is a constant rate (mm/d) applied after snowfall and melt: over snow it is
