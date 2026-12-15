@@ -1,5 +1,5 @@
 # Rebuilds geod/gl_hielo.shp: the model ice layer is the public inventory rasterized to
-# the basin grid (29 m) and re-polygonized. Gives 74.5 km2, the figure the paper reports.
+# the basin grid (29 m) and re-polygonized. Gives 74.5 km2.
 import geopandas as gpd, numpy as np, rasterio
 from rasterio.features import rasterize, shapes
 from shapely.geometry import shape

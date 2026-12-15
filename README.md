@@ -44,17 +44,6 @@ Steps 3, 4 and 6 are the expensive ones, because each parameter set is a complet
 model run: the calibration repeats 24,000 runs and the reconstruction 633. The results
 archived in `results/` allow them to be skipped.
 
-## Methodological notes
-
-Decisions a reader may want to check, kept here rather than in the script headers.
-
-- **Prescribed sublimation (v13b).** In v13 sublimation was not identifiable: its posterior (0.32 mm/d, 5–95 % range 0.02–0.90) was nearly as wide as the prior, and its correlations with the acceptance criteria were weak. Sublimation removes mass from the glacier but generates no runoff, so it only affects the mass balance, whose ±0.20 m w.e./a tolerance is too loose to constrain a term of about 116 mm/a, and pcor compensates for it. It is therefore prescribed from the independent COSIPY estimate on Olivares Alfa (166–213 mm/a) as 0.52 mm/d = 190 mm/a, an order of magnitude supported by Gascoin et al. (2013) and Ayala et al. (2017). The ranges of `fi` and `tt` were widened because both sat against their bounds in v13.
-- **Δh ring allocation.** The 1955 ring is allocated in proportion to glacier area, the same rule the dynamics use. The 16.7 km² that Malmros et al. (2016) report for Olivares Alfa in 1955 and the annual outlines for 2016–2021 are therefore independent validation, not constraints. Both show that Olivares Alfa retreats about twice as fast as the module can produce, because Δh allocates in proportion to area and Alfa is anomalous.
-- **Ice volume.** Imposing that the ring is exhausted in the inventory year makes the thickening factor negative, so it is clipped at zero and the whole volume loss is attributed to the frontal ring. This leaves the modelled volume of the inventory year 7.6 % below the field of Millan et al. (2022). The module is anchored on area, not volume; the manuscript states this.
-- **Peak water.** The 21-year moving average has no valid value until ten years after the start, so its first valid point is not a peak. The historical run and the projection use different forcing and are not comparable in absolute value, so the peak is sought only within the projection and is conditional on the 1981–2014 climatology.
-- **KGE′** throughout is the modified Kling-Gupta efficiency of Kling et al. (2012), with the ratio of coefficients of variation, not the original KGE of Gupta et al. (2009).
-- **632 and not 633.** One behavioural set, with the glacier storage factor at the top of its range, overflows numerically when integrating the variable-area reconstruction and is excluded by the routine, which reports it. The reconstructed series are therefore computed over 632 sets.
-
 ## Sources and licences of the external data
 
 Third-party data are redistributed clipped to the basin. Cite them according to their sources:
