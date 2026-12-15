@@ -1,28 +1,4 @@
-"""Corrige la PET de las series CMIP6.
 
-EL ERROR
-  `cmip6_corregir.py` y `cmip6_historico.py` calculaban la PET con coeficientes de
-  regresion fijos en el codigo:
-      B = [0.5466, 0.0636, -0.1766, -0.6246, 0.0414, 0.0088]
-  Esos coeficientes NO corresponden a la serie de PET que usa el modelo hidrologico
-  (`meteo_empalme_1981_2026.csv`). Aplicados a los mismos dias de 1981-2014 dan
-  260 mm/a contra 536 mm/a observados: un sesgo de -51 %. Ademas el coeficiente del
-  coseno anual tiene el signo cambiado (-0,62 contra +0,41), de modo que la PET tambien
-  quedaba desfasada de estacion.
-
-  Consecuencia: en las proyecciones el agua disponible P - PET subia de 660 a 916 mm/a
-  (+39 %), lo que inflaba el caudal proyectado. El salto entre la reconstruccion y el
-  inicio de la proyeccion NO era solo un cambio de periodo de referencia: era este error.
-
-  La reconstruccion historica NO esta afectada: usa la PET de meteo_empalme directamente,
-  no la regresion. Solo hay que rehacer las proyecciones.
-
-LA CORRECCION
-  Se reajusta la regresion (PET ~ T + armonicos del dia del anio) contra la serie que el
-  modelo usa de verdad, 1981-2014, y se valida fuera de muestra en 2015-2019:
-      ajuste:     sesgo  0,0 %, r 0,933
-      validacion: sesgo -0,4 %, r 0,932, RMSE 0,291 mm/d
-  T y P no se tocan: su correccion por QDM es independiente y esta verificada.
 """
 import numpy as np, pandas as pd
 
