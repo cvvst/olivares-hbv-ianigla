@@ -1,5 +1,5 @@
-
-"""
+# Refits the PET of the CMIP6 series against the PET series the hydrological model
+# uses. The coefficients hard-coded in the other CMIP6 scripts biased it by -51 %.
 import numpy as np, pandas as pd
 
 obs = pd.read_csv("meteo_empalme_1981_2026.csv", parse_dates=["Date"]).set_index("Date")
