@@ -44,8 +44,8 @@ print('Area actual (inventario publico, levantado 2019-2020): %.1f km2 | volumen
       % (len(gid) * PA, (h0 * PA * 1e6).sum() / 1e9))
 
 # ------------------------------------------------- potential ring (1955 state)
-U = '../../'                     # repository root; run from entrega/6_codigo
-with rasterio.open(U + 'Ultima_VERSION/Olivares/Entradas/basin_05706001.tif') as b:
+U = '../'                     # repository root; run from code
+with rasterio.open(U + 'model_setup/basin_05706001.tif') as b:
     bb = b.read(1)
     bandas_r = np.where(bb == b.nodata, 0, bb).astype(np.int16)
     tr, crs, shape = b.transform, b.crs, bandas_r.shape

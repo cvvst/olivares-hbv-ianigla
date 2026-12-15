@@ -1,8 +1,8 @@
 suppressMessages({library(HBV.IANIGLA); library(dplyr); library(readr)})
 src <- "src"
 e <- new.env(); suppressWarnings(load(file.path(src, ".RData"), envir = e))
-meteo <- read_csv(file.path(src, "Entradas/meteo_05706001_dia.csv"), show_col_types = FALSE) %>% rename(date = Date) %>% mutate(date = as.Date(date)); basin <- as.data.frame(e$basin)
-qout <- read_csv(file.path(src, "Entradas/qout_05706001_dia.csv"), show_col_types = FALSE) %>% rename(obs = Q)
+meteo <- read_csv(file.path(src, "inputs/meteo_05706001_dia.csv"), show_col_types = FALSE) %>% rename(date = Date) %>% mutate(date = as.Date(date)); basin <- as.data.frame(e$basin)
+qout <- read_csv(file.path(src, "inputs/qout_05706001_dia.csv"), show_col_types = FALSE) %>% rename(obs = Q)
 z_station <- mean(basin$mean_elev)
 area_m2 <- sum(basin$total_area_km2) * 1e6
 param_range2 <- e$param_range2; param_range <- e$param_range

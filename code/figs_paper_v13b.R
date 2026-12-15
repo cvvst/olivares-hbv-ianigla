@@ -9,8 +9,8 @@ b <- cp$best; K <- 543 * 1e3 / 86400   # mm/d -> m3/s
 # reconstruccion_dh_v13b.rds does not store the observed series (only date, sims and
 # glac): it is taken from the streamflow record and aligned by date.
 if (is.null(r$obs)) {
-  .qo <- read.csv(file.path("../..",
-                            "Ultima_VERSION/Olivares/Entradas/qout_05706001_dia.csv"))
+  .qo <- read.csv(file.path("..",
+                            "model_setup/qout_05706001_dia.csv"))
   .qo$date <- as.Date(.qo$date)
   # Q comes in mm/day, like the simulations; the script converts it with K
   r$obs <- .qo$Q[match(r$date, .qo$date)]

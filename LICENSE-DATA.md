@@ -12,10 +12,10 @@ provided you cite the article and this repository and indicate whether you made 
 ## Scope
 
 **Covered by CC BY 4.0, as outputs of this work:**
-- The model outputs in `entrega/5_datos_resultados/`, except `natur_altomaipo.csv`.
+- The model outputs in `results/`, except `natur_altomaipo.csv`.
 - The elevation-band discretization.
-- The per-band sublimation in `cosipy_resumen/`.
-- The Olivares Alfa glacier outlines in `contornos/`.
+- The per-band sublimation in `cosipy_summary/`.
+- The Olivares Alfa glacier outlines in `glacier_outlines/`.
 
 **Excluded:**
 - **The code** (`.R`, `.py`, `.cpp`): MIT licence, in the `LICENSE` file.

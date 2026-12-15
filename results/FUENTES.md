@@ -1,6 +1,6 @@
 # Data provenance
 
-What each file in `5_datos_resultados/` is and where it comes from. Anything marked
+What each file in `results/` is and where it comes from. Anything marked
 **external** was not produced by this work and can be checked against its source; the
 rest are model outputs.
 
@@ -13,9 +13,9 @@ rest are model outputs.
 | `conjunto_comportamiento_v13b.csv` | The 633 parameter sets that meet the three behavioural criteria, out of 24,000 sampled. |
 
 Source layers outside this folder: the public glacier inventory (DGA, 2022) clipped to the
-basin (`_datos_entrada/Area_Estudio/glaciares_cuenca.shp`, 123 bodies: 66 bare ice and 57
-rock glaciers), the basin polygon (`_datos_entrada/Area_Estudio/cuenca_reproyect.shp`,
-541.56 km²), the ice thickness of Millan et al. (2022) (`espesor/espesor_olivares.tif`),
+basin (`input_data/study_area/glaciares_cuenca.shp`, 123 bodies: 66 bare ice and 57
+rock glaciers), the basin polygon (`input_data/study_area/cuenca_reproyect.shp`,
+541.56 km²), the ice thickness of Millan et al. (2022) (`ice_thickness/espesor_olivares.tif`),
 the geodetic mass balance of Hugonnet et al. (2021), MODIS MOD10A1.061 snow cover, the
 CR2MET and ERA5-Land forcing, and twelve CMIP6 models.
 

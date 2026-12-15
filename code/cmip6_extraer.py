@@ -9,7 +9,7 @@ import numpy as np, pandas as pd, xarray as xr
 
 LAT0, LON0 = -33.27, 289.86   # basin centroid (lon in 0-360)
 filas = []
-zips = sorted(glob.glob("../../CMIP6/*.zip"))
+zips = sorted(glob.glob("../CMIP6/*.zip"))
 print(len(zips), "archivos")
 for k, z in enumerate(zips, 1):
     base = os.path.basename(z)

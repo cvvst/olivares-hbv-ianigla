@@ -1,0 +1,13 @@
+# El repositorio guarda siempre LF. Sin esto, abrir un archivo en un editor de
+# Windows lo convierte a CRLF y git muestra el archivo entero como modificado.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.tif binary
+*.zip binary
+*.gz binary
+*.rds binary
+*.RData binary
+*.shp binary
+*.dbf binary
+*.shx binary

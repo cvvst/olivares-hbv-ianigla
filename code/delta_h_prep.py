@@ -20,15 +20,15 @@ import numpy as np, pandas as pd, rasterio, geopandas as gpd
 from rasterio.warp import reproject, Resampling
 from rasterio.features import rasterize
 
-U = '../../'                     # repository root; run from entrega/6_codigo
+U = '../'                     # repository root; run from code
 
-with rasterio.open(U + 'Ultima_VERSION/Olivares/Entradas/basin_05706001.tif') as b:
+with rasterio.open(U + 'model_setup/basin_05706001.tif') as b:
     bandas = b.read(1)
     bandas = np.where(bandas == b.nodata, 0, bandas).astype(np.int16)
     tr, crs, shape = b.transform, b.crs, bandas.shape
     px_area_km2 = abs(tr.a * tr.e) / 1e6
     esp = np.zeros(shape, dtype='float32')
-    with rasterio.open(U + 'espesor/espesor_olivares.tif') as t:
+    with rasterio.open(U + 'ice_thickness/espesor_olivares.tif') as t:
         reproject(rasterio.band(t, 1), esp, dst_transform=tr, dst_crs=crs,
                   resampling=Resampling.nearest, src_nodata=0, dst_nodata=0)
 

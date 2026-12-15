@@ -4,11 +4,11 @@ import geopandas as gpd, numpy as np, rasterio
 from rasterio.features import rasterize, shapes
 from shapely.geometry import shape
 
-U = "../../"                     # repository root; run from entrega/6_codigo
-inv = gpd.read_file(U + "_datos_entrada/Area_Estudio/glaciares_cuenca.shp")
+U = "../"                     # repository root; run from code
+inv = gpd.read_file(U + "input_data/study_area/glaciares_cuenca.shp")
 # Bare ice: rock glaciers are excluded, since the model does not melt them.
 inv = inv[inv["CLASIFICA"] != "GLACIAR ROCOSO"]
-with rasterio.open(U + "Ultima_VERSION/Olivares/Entradas/basin_05706001.tif") as b:
+with rasterio.open(U + "model_setup/basin_05706001.tif") as b:
     tr, W, H, crs = b.transform, b.width, b.height, b.crs
     basin = b.read(1) != b.nodata if b.nodata is not None else b.read(1) > 0
     px = abs(tr.a)

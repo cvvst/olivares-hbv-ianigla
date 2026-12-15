@@ -37,8 +37,8 @@ T = {
 }[IDIOMA]
 
 CRS = "EPSG:32719"
-U = "../../"                     # repository root; run from entrega/6_codigo
-Q = U + "_datos_entrada/"
+U = "../"                     # repository root; run from code
+Q = U + "input_data/"
 
 
 def a_km(g):
@@ -50,7 +50,7 @@ def a_km(g):
 
 
 # ---- band raster -> mean elevation of each band (100 m step) -------------------------
-with rasterio.open(U + "Ultima_VERSION/Olivares/Entradas/basin_05706001.tif") as b:
+with rasterio.open(U + "model_setup/basin_05706001.tif") as b:
     bandas = b.read(1).astype(float)
     bandas[bandas == b.nodata] = np.nan
     tr, crs_r = b.transform, b.crs
@@ -64,9 +64,9 @@ for k, v in zip(bas.elev_band.astype(int), bas.mean_elev.astype(float)):
     z[bandas == k] = v
 
 # ---- vectors from the QGIS project ---------------------------------------------------
-cuenca = a_km(gpd.read_file(Q + "Area_Estudio/cuenca_reproyect.shp"))
-red = a_km(gpd.read_file(Q + "Area_Estudio/red_hidrica_cuenca.shp"))
-gl_inv = a_km(gpd.read_file(Q + "Area_Estudio/glaciares_cuenca.shp"))
+cuenca = a_km(gpd.read_file(Q + "study_area/cuenca_reproyect.shp"))
+red = a_km(gpd.read_file(Q + "study_area/red_hidrica_cuenca.shp"))
+gl_inv = a_km(gpd.read_file(Q + "study_area/glaciares_cuenca.shp"))
 gl = a_km(gpd.read_file("geod/gl_hielo.shp"))   # ice layer used by the model
 
 # The national locator panel was removed: Elsevier's policy on jurisdictional claims
