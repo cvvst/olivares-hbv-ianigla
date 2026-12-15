@@ -1,0 +1,21 @@
+# Intermediate outputs written by the scripts when they run
+entrega/6_codigo/figuras/
+entrega/6_codigo/contornos_claudio/
+entrega/6_codigo/*.npz
+entrega/6_codigo/*.npy
+entrega/6_codigo/*.rds
+entrega/6_codigo/param_sets_*.csv
+entrega/6_codigo/cmip6_series.csv
+entrega/6_codigo/cmip6_corregido.csv
+entrega/6_codigo/cmip6_historico_corregido.csv
+cosipy_resumen/*.npz.usado
+Ultima_VERSION/Olivares/Entradas/*.svg
+
+# Temporary files
+*.tmp
+*.log
+.Rhistory
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+~$*

@@ -1,0 +1,6 @@
+Diario, n = 2703 días
+KGE' = 0.78
+NSE = 0.85
+r = 0.93
+RMSE = 11 %
+BIAS = +1 %
