@@ -1,4 +1,4 @@
-# Data and code: non-natural streamflow and glacier contribution in the Olivares River (central Andes of Chile)
+# Data and code: Altered streamflow and glacier contribution in the Olivares River, central Andes of Chile
 
 Supporting material for the article by Macarena Pérez-Cuevas, Tomás Pérez-Cuevas and
 Claudio Bravo, submitted to *Cold Regions Science and Technology*. It contains the
