@@ -3,12 +3,15 @@
 # scales the output. Each band is therefore run once and the yearly area weights are
 # applied when aggregating. This is exact, not an approximation. Weights come from
 # area_bandas_1955_2026.csv (Delta-h module).
+.a <- commandArgs(trailingOnly = FALSE); .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
+if (length(.f)) setwd(dirname(normalizePath(.f)))   # run from anywhere
+.p <- function(f) if (file.exists(f)) f else file.path("..", "results", f)
 SOLO_FUNCIONES <- TRUE; SOLO_FUNCIONES_V6 <- TRUE; SOLO_FUNCIONES_V7 <- TRUE
 SOLO_FUNCIONES_V8 <- TRUE; SOLO_FUNCIONES_V10 <- TRUE; SOLO_FUNCIONES_V11 <- TRUE
 SOLO_FUNCIONES_V13B <- TRUE; source("calib_v13b.R")
 
 beh <- read.csv("conjunto_comportamiento_v13b.csv")
-ab  <- read.csv("area_bandas_1955_2026.csv")
+ab  <- read.csv(.p("area_bandas_1955_2026.csv"))
 AT  <- sum(basin$total_area_km2)
 
 mf <- meteo %>% filter(date >= as.Date("1981-04-01") & date <= as.Date("2026-03-31"))

@@ -8,6 +8,11 @@ Temperatura: aditivo. Precipitacion: multiplicativo.
 """
 import numpy as np, pandas as pd
 
+import os as _os
+_here = _os.path.dirname(_os.path.abspath(__file__)) if "__file__" in globals() else _os.getcwd()
+_os.chdir(_here)                      # run from anywhere: paths below are relative to this file
+def _p(f):                            # a file of the repository's results/ folder, if not here
+    return f if _os.path.exists(f) else _os.path.join("..", "results", f)
 obs = pd.read_csv("meteo_empalme_1981_2026.csv", parse_dates=["Date"]).set_index("Date")
 ref = obs.loc["1981-01-01":"2014-12-31"]
 mod = pd.read_csv("cmip6_series.csv", parse_dates=["date"])

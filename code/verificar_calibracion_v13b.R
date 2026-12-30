@@ -2,6 +2,9 @@
 # 2062 the sampling of calib_v13b.R regenerates the 24,000 sets and the 633 recorded
 # behavioural sets are among them, and eval_set() recomputes their 14 recorded metrics.
 # Usage: Rscript verificar_calibracion_v13b.R [n_sets|todos] [n_processes]
+.a <- commandArgs(trailingOnly = FALSE); .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
+if (length(.f)) setwd(dirname(normalizePath(.f)))   # run from anywhere
+.p <- function(f) if (file.exists(f)) f else file.path("..", "results", f)
 args <- commandArgs(TRUE); NS <- if (length(args) >= 1) args[1] else "todos"; NP <- if (length(args) >= 2) as.integer(args[2]) else 1
 SOLO_FUNCIONES_V13B <- TRUE; source("calib_v13b.R")
 beh <- read.csv("conjunto_comportamiento_v13b.csv")

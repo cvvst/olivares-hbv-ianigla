@@ -1,6 +1,9 @@
 # Paper figures: (Fig. 2) calibration and validation, (Fig. 4) components, (Fig. 5) Alfalfal.
 # KGE' is the modified Kling-Gupta efficiency (Kling et al., 2012).
 suppressMessages({library(ggplot2); library(dplyr)})
+.a <- commandArgs(trailingOnly = FALSE); .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
+if (length(.f)) setwd(dirname(normalizePath(.f)))   # run from anywhere
+.p <- function(f) if (file.exists(f)) f else file.path("..", "results", f)
 source("fig_idioma.R")   # IDIOMA=es|en -> figuras/<idioma>/
 # The figure must show the run with VARIABLE glacier area, which is the one the
 # manuscript reports; the fixed-area run is only a contrast.
@@ -56,7 +59,7 @@ pb <- ggplot(cyc, aes(m)) + geom_ribbon(aes(ymin = pmax(o - osd, 0), ymax = o + 
 sc <- read.csv("sca_mensual_v13b.csv")
 pc <- ggplot(sc, aes(mes)) + geom_ribbon(aes(ymin = 100 * lo, ymax = 100 * hi), fill = blue, alpha = .25) +
   geom_line(aes(y = 100 * best, colour = "Simulado"), linetype = "dashed") + geom_line(aes(y = 100 * obs, colour = "MODIS Terra (MOD10A1)")) +
-  annotate("text", x = 1.2, y = 98, label = paste(readLines("sca_metricas_v13b.txt"), collapse = "\n"), hjust = 0, vjust = 1, size = 2.7) +
+  annotate("text", x = 1.2, y = 98, label = paste(readLines(.p("sca_metricas_v13b.txt")), collapse = "\n"), hjust = 0, vjust = 1, size = 2.7) +
   scale_colour_manual(values = c("Simulado" = blue, "MODIS Terra (MOD10A1)" = ink), labels = c("Simulado" = tr("Simulado"), "MODIS Terra (MOD10A1)" = tr("MODIS Terra (MOD10A1)"))) +
   scale_x_continuous(NULL, breaks = 1:12, labels = mlab) + scale_y_continuous(tr("Área cubierta por nieve (%)"), limits = c(0, 100), expand = c(0, 0)) +
   labs(title = tr("(c) Cobertura nival (1999–2019)")) + thp + theme(legend.position = c(.99, .02), legend.justification = c(1, 0))
@@ -98,8 +101,8 @@ print(p4a, vp = grid::viewport(layout.pos.col = 1)); print(p4b, vp = grid::viewp
 cat("best-set percentages:", pc3, "\n")
 
 # ---------- Fig. 5, same style as Fig. 2 ----------
-a <- read.csv("anual_obs_vs_natural_dh_v13b.csv"); a$obs[a$ok == 0] <- NA
-n <- read.csv("natur_altomaipo.csv")
+a <- read.csv(.p("anual_obs_vs_natural_dh_v13b.csv")); a$obs[a$ok == 0] <- NA
+n <- read.csv(.p("natur_altomaipo.csv"))
 mo2 <- mo %>% filter(ym >= as.Date("1982-04-01"), ym < as.Date("2026-04-01"))
 f5a <- ggplot(mo2, aes(ym)) +
   annotate("rect", xmin = as.Date("1991-04-01"), xmax = as.Date("2026-04-01"), ymin = -Inf, ymax = Inf, fill = "#fbe3cf") +

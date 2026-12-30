@@ -7,6 +7,11 @@ Salida: cmip6_series.csv con columnas modelo, escenario, date, pr (mm/d), tas (C
 import glob, os, re, zipfile, tempfile
 import numpy as np, pandas as pd, xarray as xr
 
+import os as _os
+_here = _os.path.dirname(_os.path.abspath(__file__)) if "__file__" in globals() else _os.getcwd()
+_os.chdir(_here)                      # run from anywhere: paths below are relative to this file
+def _p(f):                            # a file of the repository's results/ folder, if not here
+    return f if _os.path.exists(f) else _os.path.join("..", "results", f)
 LAT0, LON0 = -33.27, 289.86   # basin centroid (lon in 0-360)
 filas = []
 zips = sorted(glob.glob("../CMIP6/*.zip"))

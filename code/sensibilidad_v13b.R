@@ -5,6 +5,9 @@
 #  3. Limit on invalid pixels per day: 5, 10, 20, 30 %.
 #  4. Snow reset above 5000 m every 1 April (Ayala et al., 2020): with and without.
 # Metric: KGE' of Kling et al. (2012).
+.a <- commandArgs(trailingOnly = FALSE); .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
+if (length(.f)) setwd(dirname(normalizePath(.f)))   # run from anywhere
+.p <- function(f) if (file.exists(f)) f else file.path("..", "results", f)
 SOLO_FUNCIONES_V13B <- TRUE; source("calib_v13b.R")
 
 beh <- read.csv("conjunto_comportamiento_v13b.csv")

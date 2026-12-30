@@ -10,6 +10,11 @@ from rasterio.features import rasterize
 from scipy.ndimage import binary_dilation
 import geopandas as gpd
 
+import os as _os
+_here = _os.path.dirname(_os.path.abspath(__file__)) if "__file__" in globals() else _os.getcwd()
+_os.chdir(_here)                      # run from anywhere: paths below are relative to this file
+def _p(f):                            # a file of the repository's results/ folder, if not here
+    return f if _os.path.exists(f) else _os.path.join("..", "results", f)
 A_1955 = 111.0          # km2, Ayala et al. (2020), Tabla 4, subcuenca Olivares
 ALFA_1955_OBS = 16.7    # km2, Malmros et al. (2016), for validation only
 
@@ -44,7 +49,7 @@ print('Area actual (inventario publico, levantado 2019-2020): %.1f km2 | volumen
       % (len(gid) * PA, (h0 * PA * 1e6).sum() / 1e9))
 
 # ------------------------------------------------- potential ring (1955 state)
-U = '../'                     # repository root; run from code
+U = "../"                     # repository root (cwd set above)
 with rasterio.open(U + 'model_setup/basin_05706001.tif') as b:
     bb = b.read(1)
     bandas_r = np.where(bb == b.nodata, 0, bb).astype(np.int16)

@@ -28,17 +28,24 @@ The versions the code was run with; other recent ones should work.
 
 ## Use
 
-The scripts use relative paths and are run from the `code/` folder.
+The scripts resolve their paths from their own location, so they can be launched from anywhere:
+a terminal, an IDE's run button or a double click. Files produced by an earlier step are looked up
+first in `code/` and then in `results/`, so the archived results are found without copying them.
 
 ### Full chain (from `code/`)
 
 1. **Ice layer and Fig. 1.** `python regen_hielo.py` rebuilds `geod/gl_hielo.shp` from the inventory and the band raster. `IDIOMA=es python fig1_mapa.py` (or `IDIOMA=en`) writes `figuras/<language>/Fig1_area_estudio.png` and `.pdf`.
-2. **Δh module.** In order: `python delta_h_prep.py` (`px_hielo.npz`, `glaciares_clase.csv`); `python delta_h.py` (`estado_1955.npz`); unzip each `../glacier_outlines/<year>-*.zip` into `contornos_claudio/<year>/` and copy `../results/mb_anual_v13b.csv` here; `python delta_h_serie.py` (`area_bandas_1955_2026.csv`, `area_glaciar_1955_2026.csv`, `estado_2026.npz`); `python delta_h_tabla.py` (`tabla_dh.csv`).
-3. **Calibration.** `Rscript calib_v13b.R` samples 24,000 sets with a fixed seed (`NRUN`, `CORES` and `OUT` as environment variables) and writes `param_sets_v13b.csv`; those meeting the three criteria form `conjunto_comportamiento_v13b.csv`. `Rscript verificar_calibracion_v13b.R [n_sets|todos] [n_processes]` checks that the code reproduces the recorded metrics of that ensemble without repeating the full sampling.
+2. **Δh module.** In order: `python delta_h_prep.py` (`px_hielo.npz`, `glaciares_clase.csv`); `python delta_h.py` (`estado_1955.npz`); unzip each `../glacier_outlines/<year>-*.zip` into `contornos_claudio/<year>/`; `python delta_h_serie.py` (`area_bandas_1955_2026.csv`, `area_glaciar_1955_2026.csv`, `estado_2026.npz`); `python delta_h_tabla.py` (`tabla_dh.csv`).
+3. **Calibration.** `Rscript calib_v13b.R` samples 24,000 sets with a fixed seed (`NRUN`, `CORES` and `OUT` as environment variables) and writes `param_sets_v13b.csv`. `Rscript filtrar_conjunto.R` then applies the three acceptance criteria (KGE' of daily streamflow in calibration >= 0.65; mass balance 2010-2019 within -0.65 +/- 0.20 m w.e./a; KGE' of daily snow cover >= 0.60) and writes the 633 behavioural sets to `conjunto_comportamiento_v13b.csv`, which is also archived in `results/`. `Rscript verificar_calibracion_v13b.R [n_sets|todos] [n_processes]` checks that the code reproduces the recorded metrics of that ensemble without repeating the full sampling.
 4. **Reconstruction.** `Rscript reconstruccion_dh_v13b.R` runs the ensemble with the per-band areas from step 2 and writes `anual_obs_vs_natural_dh_v13b.csv`, `aporte_hielo_dh_v13b.csv`, `componentes_dh_v13b_por_set.rds` and `reconstruccion_dh_v13b.rds`. `Rscript componentes_v13b.R` writes `componentes_v13b.rds`.
 5. **CMIP6 forcing.** `python cmip6_extraer.py` (reads `../CMIP6/*.zip`), `python cmip6_corregir.py`, `python cmip6_historico.py` and `python cmip6_pet_fix.py`. To skip this step, just decompress `cmip6_corregido.csv.gz`.
 6. **Projections.** `CALIB=v13b Rscript proyeccion_v13.R` (reads `cmip6_corregido.csv`, `tabla_dh.csv`, `area_glaciar_1955_2026.csv` and the ensemble; `NSET` sets how many parameter sets are projected, 30 by default) and writes `proyeccion_v13b.csv`.
-7. **Sensitivity and figures.** `Rscript sensibilidad_v13b.R`, then `fig3_sca_v13b.R`, `figs_paper_v13b.R` and `figs_proyeccion.R` (with `IDIOMA=es|en`). The outputs of steps 2 to 6 must sit in the same folder as the script that reads them.
+7. **Sensitivity and figures.** `Rscript sensibilidad_v13b.R`, then `fig3_sca_v13b.R`, `figs_paper_v13b.R` and `figs_proyeccion.R` (with `IDIOMA=es|en`). The outputs of steps 2 to 6 are read from `code/` if present and from `results/` otherwise, so a figure can be redrawn from the archived results without running the chain.
+
+The chain is not strictly linear. The Delta-h module of step 2 needs the simulated annual mass
+balance (`mb_anual_v13b.csv`), which is itself a model output, so the published areas come from
+running the model once and feeding its mass balance back into the Delta-h module. The archived
+`mb_anual_v13b.csv` in `results/` is that output, and the scripts read it from there.
 
 Steps 3, 4 and 6 are the expensive ones, because each parameter set is a complete daily
 model run: the calibration repeats 24,000 runs and the reconstruction 633. The results

@@ -1,3 +1,6 @@
+.a <- commandArgs(trailingOnly = FALSE); .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
+if (length(.f)) setwd(dirname(normalizePath(.f)))   # run from anywhere
+.p <- function(f) if (file.exists(f)) f else file.path("..", "results", f)
 SOLO_FUNCIONES <- TRUE; SOLO_FUNCIONES_V6 <- TRUE; SOLO_FUNCIONES_V7 <- TRUE
 SOLO_FUNCIONES_V8 <- TRUE; SOLO_FUNCIONES_V10 <- TRUE; SOLO_FUNCIONES_V11 <- TRUE; SOLO_FUNCIONES_V13B <- TRUE; source("calib_v13b.R")
 b <- read.csv("conjunto_comportamiento_v13b.csv"); A <- sum(basin$total_area_km2) * 1e3 / 86400
@@ -16,7 +19,7 @@ d <- data.frame(version = "v12", n_sets = nrow(b), pcor = round(median(b$pcor),2
   kge_anual = round(kge12(sa,oa),2), r_anual = round(cor(sa,oa),2), bias_anual = round(bi(sa,oa)),
   sca_kge = round(median(b$sca_kge),2), mb = round(median(b$mb_2010_2019),2))
 write.csv(d, "metricas_v13b.csv", row.names = FALSE); print(t(d))
-an <- read.csv("anual_obs_vs_natural_v13b.csv"); n <- read.csv("natur_altomaipo.csv")
+an <- read.csv(.p("anual_obs_vs_natural_dh_v13b.csv")); n <- read.csv(.p("natur_altomaipo.csv"))
 j <- merge(an, n, by = "hy"); j <- j[j$hy >= 1992 & j$hy <= 2004, ]
 cat(sprintf("\nAlto Maipo 1992-2004: KGE' %.2f | r %.2f | bias %+.0f %% | within band %d/%d\n",
   kge12(j$sim_med, j$q_nat), cor(j$sim_med, j$q_nat), bi(j$sim_med, j$q_nat),

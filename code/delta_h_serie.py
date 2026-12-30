@@ -37,9 +37,14 @@ FECHA DEL INVENTARIO
 import os, glob
 import numpy as np, pandas as pd, geopandas as gpd
 
+import os as _os
+_here = _os.path.dirname(_os.path.abspath(__file__)) if "__file__" in globals() else _os.getcwd()
+_os.chdir(_here)                      # run from anywhere: paths below are relative to this file
+def _p(f):                            # a file of the repository's results/ folder, if not here
+    return f if _os.path.exists(f) else _os.path.join("..", "results", f)
 RHO = 0.9
 A_1955, A_INV, ANIO_INV = 111.0, 74.5, 2019
-MB_FILE = os.environ.get('MB_FILE', 'mb_anual_v13b.csv')
+MB_FILE = os.environ.get('MB_FILE', _p('mb_anual_v13b.csv'))
 
 d = np.load('estado_1955.npz')
 gid, banda, z0 = d['gid'], d['banda'], d['z'].astype(float)

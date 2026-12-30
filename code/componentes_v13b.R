@@ -1,4 +1,7 @@
 # Contribution of bare-ice melt, snowmelt and rainfall (v7, ERA5-Land + pcor, 11-year warm-up)
+.a <- commandArgs(trailingOnly = FALSE); .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
+if (length(.f)) setwd(dirname(normalizePath(.f)))   # run from anywhere
+.p <- function(f) if (file.exists(f)) f else file.path("..", "results", f)
 SOLO_FUNCIONES <- TRUE; SOLO_FUNCIONES_V6 <- TRUE; SOLO_FUNCIONES_V7 <- TRUE; SOLO_FUNCIONES_V8 <- TRUE; SOLO_FUNCIONES_V10 <- TRUE; SOLO_FUNCIONES_V11 <- TRUE; SOLO_FUNCIONES_V13B <- TRUE; source("calib_v13b.R")
 beh <- read.csv("conjunto_comportamiento_v13b.csv")
 mf <- meteo %>% filter(date >= as.Date("1981-04-01") & date <= as.Date("2026-03-31"))

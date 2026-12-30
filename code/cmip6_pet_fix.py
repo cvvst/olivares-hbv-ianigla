@@ -1,3 +1,8 @@
+import os as _os
+_here = _os.path.dirname(_os.path.abspath(__file__)) if "__file__" in globals() else _os.getcwd()
+_os.chdir(_here)                      # run from anywhere: paths below are relative to this file
+def _p(f):                            # a file of the repository's results/ folder, if not here
+    return f if _os.path.exists(f) else _os.path.join("..", "results", f)
 # Refits the PET of the CMIP6 series against the PET series the hydrological model
 # uses. The coefficients hard-coded in the other CMIP6 scripts biased it by -51 %.
 import numpy as np, pandas as pd

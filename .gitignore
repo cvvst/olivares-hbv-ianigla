@@ -1,6 +1,7 @@
 # Intermediate outputs written by the scripts when they run
 code/figuras/
 code/contornos_claudio/
+code/glaciares_clase.csv
 code/*.npz
 code/*.npy
 code/*.rds

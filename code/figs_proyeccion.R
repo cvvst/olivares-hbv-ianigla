@@ -4,6 +4,9 @@
 suppressMessages({library(ggplot2); library(dplyr); library(tidyr); library(patchwork)})
 # The current run is v13b, the VARIABLE-AREA one. v13 is fixed-area and serves only as
 # a contrast. The junction between reconstruction and projection is checked below.
+.a <- commandArgs(trailingOnly = FALSE); .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
+if (length(.f)) setwd(dirname(normalizePath(.f)))   # run from anywhere
+.p <- function(f) if (file.exists(f)) f else file.path("..", "results", f)
 VER <- Sys.getenv("CALIB", "v13b")
 source("fig_idioma.R")
 dir.create("figura nueva", showWarnings = FALSE)
@@ -17,7 +20,7 @@ thp <- theme_bw(base_size = 10) + theme(panel.grid = element_blank(),
   axis.text = element_text(colour = ink))
 etiq <- function(x) c(ssp1_2_6 = "SSP1-2.6", ssp2_4_5 = "SSP2-4.5", ssp5_8_5 = "SSP5-8.5")[x]
 
-hist <- read.csv("area_glaciar_1955_2026.csv")
+hist <- read.csv(.p("area_glaciar_1955_2026.csv"))
 pj <- read.csv(sprintf("proyeccion_%s.csv", VER))
 pj$esc <- etiq(pj$escenario)
 K <- 543 * 1e3 / 86400 / 365.25          # mm/a -> m3/s
@@ -65,7 +68,7 @@ p7b <- ggplot(hist, aes(anio, vol_km3)) +
   labs(title = "(b) Volumen de hielo reconstruido") + thp
 
 # thickness profile by elevation band
-esp <- read.csv("espesor_bandas.csv")
+esp <- read.csv(.p("espesor_bandas.csv"))
 p7c <- ggplot(esp, aes(espesor_m, mean_elev)) +
   geom_path(colour = blue, linewidth = .6) + geom_point(colour = blue, size = 1) +
   scale_x_continuous("Espesor de hielo (m)", limits = c(0, NA), expand = c(0, 0)) +

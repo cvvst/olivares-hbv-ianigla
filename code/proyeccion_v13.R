@@ -4,6 +4,9 @@
 # volume, and interpolate next year's areas in tabla_dh.csv. Forcing: cmip6_corregido.csv,
 # 12 models x 3 SSPs, daily 2015-2100, bias-corrected by Quantile Delta Mapping
 # (Cannon et al., 2015). Output: proyeccion_v13.csv.
+.a <- commandArgs(trailingOnly = FALSE); .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
+if (length(.f)) setwd(dirname(normalizePath(.f)))   # run from anywhere
+.p <- function(f) if (file.exists(f)) f else file.path("..", "results", f)
 VER <- Sys.getenv("CALIB", "v13")
 SOLO_FUNCIONES_V13 <- TRUE; source("calib_v13.R")
 
@@ -17,7 +20,7 @@ cat("sets usados:", nrow(beh), "de", VER, "\n")
 # tabla_dh.csv starts from the 2026 state left by the historical reconstruction
 # (estado_2026.npz), so there is no already-lost volume to discount.
 VP0 <- 0
-hist_dh <- read.csv("area_glaciar_1955_2026.csv")
+hist_dh <- read.csv(.p("area_glaciar_1955_2026.csv"))
 cat(sprintf("glacier area at the start of the projection (2026): %.1f km2\n",
             hist_dh$area_km2[hist_dh$anio == 2026]))
 

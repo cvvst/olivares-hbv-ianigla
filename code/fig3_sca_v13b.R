@@ -2,6 +2,9 @@
 # KGE' is the modified Kling-Gupta efficiency (Kling et al., 2012), with the ratio of
 # coefficients of variation, not the original KGE of Gupta et al. (2009).
 suppressMessages({library(ggplot2); library(dplyr); library(tidyr); library(patchwork)})
+.a <- commandArgs(trailingOnly = FALSE); .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
+if (length(.f)) setwd(dirname(normalizePath(.f)))   # run from anywhere
+.p <- function(f) if (file.exists(f)) f else file.path("..", "results", f)
 SOLO_FUNCIONES_V13B <- TRUE; source("calib_v13b.R")
 source("fig_idioma.R")
 

@@ -14,6 +14,11 @@ Salida: tabla_dh.csv  (vol_perdido_km3, area_total_km2, y una columna por banda)
 """
 import numpy as np, pandas as pd
 
+import os as _os
+_here = _os.path.dirname(_os.path.abspath(__file__)) if "__file__" in globals() else _os.getcwd()
+_os.chdir(_here)                      # run from anywhere: paths below are relative to this file
+def _p(f):                            # a file of the repository's results/ folder, if not here
+    return f if _os.path.exists(f) else _os.path.join("..", "results", f)
 RHO = 0.9
 PASO = 0.02      # km3 of ice per step
 # Minimum viable ice thickness, solved in delta_h_serie.py against the inventory area.

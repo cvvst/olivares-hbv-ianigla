@@ -1,5 +1,8 @@
 # Calibration v13b: sublimation prescribed at 0.52 mm/d from the independent COSIPY
 # estimate instead of calibrated, and wider ranges for tt and fi. See the README for why.
+.a <- commandArgs(trailingOnly = FALSE); .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
+if (length(.f)) setwd(dirname(normalizePath(.f)))   # run from anywhere
+.p <- function(f) if (file.exists(f)) f else file.path("..", "results", f)
 SOLO_FUNCIONES_V13 <- TRUE; source("calib_v13.R")
 
 SUBL_FIJO <- as.numeric(Sys.getenv("SUBL", "0.52"))
